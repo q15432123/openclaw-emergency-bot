@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  emergency-bot:
+    build: .
+    container_name: openclaw-emergency-bot
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    # 如果 OpenClaw Gateway 也在 Docker 裡，用 network_mode
+    network_mode: host
+    # 或者用 docker network：
+    # networks:
+    #   - openclaw-net
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+# networks:
+#   openclaw-net:
+#     external: true

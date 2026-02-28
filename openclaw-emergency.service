@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenClaw Emergency Control Bot (Telegram)
+After=network.target openclaw-gateway.service
+Wants=openclaw-gateway.service
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/opt/openclaw-emergency-bot
+ExecStart=/usr/bin/python3 /opt/openclaw-emergency-bot/emergency_bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
